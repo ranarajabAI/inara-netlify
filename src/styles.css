@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f7f1e6;
+  --raised: #fffdf8;
+  --ink: #1b2740;
+  --muted: #74695a;
+  --line: #eadcc4;
+  --gold: #c6a15a;
+  --gold-bright: #f0d48a;
+  --gold-deep: #8c6818;
+  --gold-soft: #f8efd8;
+  --chip: #fffdf8;
+  --user-bubble: #1b2740;
+  --user-ink: #fbf6ee;
+  --assist: #fffdf8;
+  --glow: rgb(198 161 90 / 0.4);
+  --online: #1f9d55;
+  --danger: #8e3030;
+  --on-gold: #1a1408;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #070b16;
+  --raised: #10182b;
+  --ink: #f6f0e4;
+  --muted: #b5ab9b;
+  --line: #2a334c;
+  --gold: #e4c36a;
+  --gold-bright: #f6e2a8;
+  --gold-deep: #a78438;
+  --gold-soft: #2a2418;
+  --chip: #141c30;
+  --user-bubble: #e4c36a;
+  --user-ink: #1a1408;
+  --assist: #141c31;
+  --glow: rgb(228 195 106 / 0.45);
+  --online: #3ddc84;
+  --danger: #f0b4b4;
+  --on-gold: #1a1408;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --color-bg: var(--bg);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-soft: var(--gold-soft);
+  --color-chip: var(--chip);
+  --color-user: var(--user-bubble);
+  --color-user-ink: var(--user-ink);
+  --color-assist: var(--assist);
+  --color-online: var(--online);
+  --color-danger: var(--danger);
+  --color-on-gold: var(--on-gold);
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--gold-soft);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .btn-gold {
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold) 46%, var(--gold-deep));
+    color: var(--on-gold);
+    box-shadow: 0 8px 22px var(--glow);
+  }
+
+  .btn-gold:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  .wordmark {
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold) 40%, var(--gold-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .mark-glow {
+    filter: drop-shadow(0 8px 16px var(--glow));
+  }
+
+  .rule {
+    height: 1px;
+    flex: 1;
+    background: color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+
+  .sky-stars {
+    background-image:
+      radial-gradient(1.2px 1.2px at 12% 22%, var(--gold-bright) 50%, transparent 52%),
+      radial-gradient(1px 1px at 28% 70%, var(--gold) 50%, transparent 52%),
+      radial-gradient(1.4px 1.4px at 72% 16%, var(--gold-bright) 50%, transparent 52%),
+      radial-gradient(1px 1px at 84% 48%, var(--gold) 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 56% 80%, var(--gold-bright) 50%, transparent 52%),
+      radial-gradient(1px 1px at 40% 34%, var(--gold) 50%, transparent 52%),
+      radial-gradient(1px 1px at 64% 42%, var(--gold-bright) 50%, transparent 52%);
+  }
+
+  .scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .composer-shell {
+    box-shadow: 0 10px 30px var(--glow);
+  }
+
+  .dot {
+    animation: inara-pulse 1s ease-in-out infinite;
+  }
+
+  .dot-b {
+    animation-delay: 150ms;
+  }
+
+  .dot-c {
+    animation-delay: 300ms;
+  }
+}
+
+@keyframes inara-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
